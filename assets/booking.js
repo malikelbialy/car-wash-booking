@@ -172,6 +172,9 @@ document.addEventListener('focusin', e => {
   if (over && e.target.matches(':focus-visible') && over.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) scrollTo(0, scrollY + p.previousElementSibling.getBoundingClientRect().top + Math.max(0, p.offsetHeight - innerHeight));
 });
 
+document.querySelector('.brand').textContent = SHOP.name;
+if (GIVEN) document.title = `${GIVEN}، غسيل متنقل بالبخار`;
+
 if (!times(0).length) book.day = 1;
 book.time = times(book.day)[0];
 draw();
