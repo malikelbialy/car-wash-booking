@@ -67,19 +67,33 @@
       ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = `rgba(112,82,50,${rand(.06, .24)})`; ctx.lineWidth = rand(.5, 1.2); ctx.stroke();
     }
   }
+  /* the word as one finger leaves it: never quite level, with the dust it pushed lying along both sides */
+  function trace(size, paint) {
+    const c = document.createElement('canvas'), out = document.createElement('canvas'); c.width = out.width = Math.ceil(W * K); c.height = out.height = Math.ceil(size * 2 * K);
+    const g = c.getContext('2d'), o = out.getContext('2d'); g.scale(K, K); g.translate(W / 2, size); hand(g, size);
+    const m = g.measureText(WORD); g.translate(0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); paint(g);
+    for (let x = 0; x < c.width; x += 2) { const t = x / K / size; o.drawImage(c, x, 0, 2, c.height, x, K * size * (Math.sin(t * 3.2) * .026 + Math.sin(t * 7.5 + 2) * .011), 2, c.height); }
+    return out;
+  }
+  const hand = (g, size) => { g.font = `200 ${size}px "Playpen Sans Arabic", "Almarai", sans-serif`; g.textAlign = 'center'; g.direction = 'rtl'; g.lineJoin = g.lineCap = 'round'; };
   function write() {
-    const narrow = W < 860, top = 96, room = document.querySelector('.hero-copy').offsetTop - cloth * .5 - top;
-    const size = Math.min(W * (narrow ? .38 : .225), room * .8), finger = size * .062;
-    ctx.save(); ctx.translate(W * (narrow ? .5 : .49), top + room * .52); ctx.rotate(-.065);
-    ctx.font = `200 ${size}px "Playpen Sans Arabic", "Almarai", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.lineJoin = ctx.lineCap = 'round';
-    for (let i = 0; i < 6; i++) { ctx.strokeStyle = 'rgba(96,66,36,.055)'; ctx.lineWidth = finger * (1.25 + i * .34); ctx.strokeText(WORD, size * .008, size * .014); } // dust pushed aside
-    ctx.strokeStyle = 'rgba(255,244,222,.2)'; ctx.lineWidth = finger * 1.5; ctx.strokeText(WORD, -size * .004, -size * .005);
-    ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = ctx.fillStyle = '#000';
-    for (let i = 0; i < 12; i++) { // loose passes keep the edge soft and leave a little film behind
-      ctx.globalAlpha = .27; ctx.lineWidth = finger * rand(.72, 1.14); const x = rand(-1, 1) * size * .006, y = rand(-1, 1) * size * .006;
-      ctx.strokeText(WORD, x, y); ctx.fillText(WORD, x, y);
-    }
-    ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    const narrow = W < 860, top = 104, room = document.querySelector('.hero-copy').offsetTop - cloth * .42 - top;
+    ctx.save(); hand(ctx, 100); const m = ctx.measureText(WORD), tall = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100, wide = m.width / 100;
+    const size = Math.min(W * (narrow ? .9 : .62) / wide, room * .93 / (tall + wide * .06)), finger = size * .06;
+    ctx.translate(W * (narrow ? .5 : .48), top + room * .5); ctx.rotate(-.06);
+    const put = layer => ctx.drawImage(layer, -W / 2, -size, W, size * 2);
+    put(trace(size, g => {
+      for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(92,62,33,.06)'; g.lineWidth = finger * (1.2 + i * .36); g.strokeText(WORD, size * .009, size * .016); }
+      g.strokeStyle = 'rgba(255,244,222,.24)'; g.lineWidth = finger * 1.45; g.strokeText(WORD, -size * .005, -size * .007);
+    }));
+    ctx.globalCompositeOperation = 'destination-out';
+    put(trace(size, g => {
+      for (let i = 0; i < 12; i++) { // loose passes keep the edge soft and leave a little film behind
+        g.globalAlpha = .27; g.lineWidth = finger * rand(.7, 1.15); const x = rand(-1, 1) * size * .006, y = rand(-1, 1) * size * .006;
+        g.strokeText(WORD, x, y); g.fillText(WORD, x, y);
+      }
+    }));
+    ctx.restore(); ctx.globalCompositeOperation = 'source-over';
   }
   /* someone already wiped where the menu and the headline sit, so both stay readable */
   function clearForCopy() {
@@ -140,6 +154,6 @@
   const font = document.fonts ? Promise.race([document.fonts.load('200 80px "Playpen Sans Arabic"', WORD), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
   Promise.all([font, document.fonts ? document.fonts.load('400 40px Rakkas', WORD) : 0]).catch(() => {}).then(() => {
     seenW = hero.clientWidth; lay(); hero.classList.add('ready');
-    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (.97 - .3 * t), H * (.24 + .05 * Math.sin(t * 3))], 850); }, 1500);
+    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (.99 - (W < 860 ? .5 : .27) * t), H * ((W < 860 ? .5 : .66) + .03 * Math.sin(t * 3))], 850); }, 1500);
   });
 })();
