@@ -42,39 +42,56 @@
   function grain() {
     const c = document.createElement('canvas'), s = 240; c.width = c.height = s;
     const g = c.getContext('2d'), img = g.createImageData(s, s), p = img.data;
-    for (let i = 0; i < p.length; i += 4) { const lightSpeck = Math.random() > .5; p[i] = lightSpeck ? 255 : 88; p[i + 1] = lightSpeck ? 242 : 62; p[i + 2] = lightSpeck ? 218 : 38; p[i + 3] = Math.random() ** 3 * 95; }
+    for (let i = 0; i < p.length; i += 4) { const lightSpeck = Math.random() > .5; p[i] = lightSpeck ? 255 : 88; p[i + 1] = lightSpeck ? 242 : 62; p[i + 2] = lightSpeck ? 218 : 38; p[i + 3] = Math.random() ** 3 * 70; }
     g.putImageData(img, 0, 0); return c;
   }
   function settle() {
     ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
-    const base = ctx.createLinearGradient(0, 0, W * .3, H); base.addColorStop(0, '#C9AC86'); base.addColorStop(.5, '#D9C19D'); base.addColorStop(1, '#B9966D');
-    ctx.globalAlpha = .955; ctx.fillStyle = base; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-    for (let i = 0; i < 34; i++) { // uneven film
-      const x = rand(0, W), y = rand(0, H), r = rand(.08, .3) * Math.max(W, H), g = ctx.createRadialGradient(x, y, 0, x, y, r), tone = i % 2 ? '255,240,214' : '120,86,52';
-      g.addColorStop(0, `rgba(${tone},${rand(.06, .15)})`); g.addColorStop(1, `rgba(${tone},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    const base = ctx.createLinearGradient(0, 0, W * .3, H); base.addColorStop(0, '#CDB38F'); base.addColorStop(.5, '#D8C3A2'); base.addColorStop(1, '#BE9F78');
+    ctx.globalAlpha = .91; ctx.fillStyle = base; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    const big = Math.max(W, H);
+    for (let i = 0; i < 46; i++) { // the film is thicker in some places, thinner in others
+      const x = rand(0, W), y = rand(0, H), r = rand(.07, .32) * big, thin = i % 3 === 0, g = ctx.createRadialGradient(x, y, 0, x, y, r), tone = thin ? '0,0,0' : i % 2 ? '255,241,217' : '122,88,54';
+      ctx.globalCompositeOperation = thin ? 'destination-out' : 'source-atop';
+      g.addColorStop(0, `rgba(${tone},${rand(.06, .17)})`); g.addColorStop(1, `rgba(${tone},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
     }
-    ctx.fillStyle = ctx.createPattern(grain(), 'repeat'); ctx.fillRect(0, 0, W, H);
-    for (let i = 0, n = W * H / 5200; i < n; i++) { // dried rain spots
-      const x = rand(0, W), y = rand(0, H), r = 1.5 + rand(0, 1) ** 4 * 11;
-      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${rand(.05, .26)})`; ctx.beginPath(); ctx.ellipse(x, y, r, r * rand(.85, 1.2), 0, 0, 7); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = `rgba(104,74,44,${rand(.1, .34)})`; ctx.lineWidth = rand(.6, 1.6); ctx.stroke();
+    for (let i = 0; i < W / 44; i++) { // where drops ran down
+      const x = rand(0, W), y = rand(-.1, .8) * H, l = rand(.06, .34) * H, w = rand(1.5, 5), g = ctx.createLinearGradient(0, y, 0, y + l);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.85, `rgba(0,0,0,${rand(.05, .2)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(x, y, w, l);
+    }
+    ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = ctx.createPattern(grain(), 'repeat'); ctx.fillRect(0, 0, W, H);
+    for (let i = 0, n = W * H / 2600; i < n; i++) { // dried spots
+      const x = rand(0, W), y = rand(0, H), r = .8 + rand(0, 1) ** 6 * 9;
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${rand(.03, .17)})`; ctx.beginPath(); ctx.ellipse(x, y, r, r * rand(.85, 1.2), 0, 0, 7); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = `rgba(112,82,50,${rand(.06, .24)})`; ctx.lineWidth = rand(.5, 1.2); ctx.stroke();
     }
   }
   function write() {
-    const narrow = W < 760, size = narrow ? W * .37 : Math.min(W * .235, H * .5), finger = size * .1;
-    ctx.save(); ctx.translate(narrow ? W * .5 : W * .47, narrow ? H * .43 : H * .47); ctx.rotate(-.07);
-    ctx.font = `300 ${size}px "Playpen Sans Arabic", "Almarai", sans-serif`; ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.strokeStyle = 'rgba(112,79,46,.28)'; ctx.lineWidth = finger * 1.55; ctx.strokeText(WORD, size * .012, size * .016); // dust pushed to the edge
-    ctx.strokeStyle = 'rgba(255,241,216,.5)'; ctx.lineWidth = finger * 1.24; ctx.strokeText(WORD, -size * .006, -size * .008);
-    ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = ctx.fillStyle = '#000'; ctx.lineWidth = finger; ctx.strokeText(WORD, 0, 0); ctx.fillText(WORD, 0, 0);
-    ctx.restore(); ctx.globalCompositeOperation = 'source-over';
+    const narrow = W < 860, top = 96, room = document.querySelector('.hero-copy').offsetTop - cloth * .5 - top;
+    const size = Math.min(W * (narrow ? .38 : .225), room * .8), finger = size * .062;
+    ctx.save(); ctx.translate(W * (narrow ? .5 : .49), top + room * .52); ctx.rotate(-.065);
+    ctx.font = `200 ${size}px "Playpen Sans Arabic", "Almarai", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.lineJoin = ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) { ctx.strokeStyle = 'rgba(96,66,36,.055)'; ctx.lineWidth = finger * (1.25 + i * .34); ctx.strokeText(WORD, size * .008, size * .014); } // dust pushed aside
+    ctx.strokeStyle = 'rgba(255,244,222,.2)'; ctx.lineWidth = finger * 1.5; ctx.strokeText(WORD, -size * .004, -size * .005);
+    ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = ctx.fillStyle = '#000';
+    for (let i = 0; i < 12; i++) { // loose passes keep the edge soft and leave a little film behind
+      ctx.globalAlpha = .27; ctx.lineWidth = finger * rand(.72, 1.14); const x = rand(-1, 1) * size * .006, y = rand(-1, 1) * size * .006;
+      ctx.strokeText(WORD, x, y); ctx.fillText(WORD, x, y);
+    }
+    ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   /* someone already wiped where the menu and the headline sit, so both stay readable */
   function clearForCopy() {
-    const narrow = W < 760, lane = cloth * .66, copyTop = document.querySelector('.hero-copy').offsetTop;
-    const pass = (y, from, to) => { for (let i = 0; i < 3; i++) { let px = from, py = y + rand(-5, 5); for (let t = 1; t <= 8; t++) { const x = from + (to - from) * t / 8, ny = y + Math.sin(t * .8) * 7 + rand(-3, 3); wipe(px, py, x, ny, false); px = x; py = ny; } } };
+    const narrow = W < 860, lane = cloth * .66, copyTop = document.querySelector('.hero-copy').offsetTop;
+    const pass = (y, from, to, loose = 0) => {
+      for (let i = 0; i < 4; i++) {
+        let px = from, py = y + rand(-6, 6); const end = to + (i ? rand(-loose, loose * .3) : 0);
+        for (let t = 1; t <= 8; t++) { const x = from + (end - from) * t / 8, ny = y + Math.sin(t * .8) * 7 + rand(-3, 3); wipe(px, py, x, ny, false); px = x; py = ny; }
+      }
+    };
     pass(26, W + 60, -60);
-    for (let y = H + lane * .2; y > copyTop - lane * .1; y -= lane) pass(y, -70, narrow ? W + 70 : W * .5 + rand(20, 150));
+    for (let y = H + lane * .2; y > copyTop - lane * .1; y -= lane) pass(y, -70, narrow ? W + 70 : W * .52 + rand(-10, 170), 120);
     for (let q = 0; q < ROWS; q++) for (let c = 0; c < COLS; c++) {
       const x = (c + .5) * W / COLS, y = (q + .5) * H / ROWS, copy = y > copyTop - lane * .5 && (narrow || x < W * .54);
       grid[q * COLS + c] = y > 70 && !copy ? 1 : 0;
@@ -120,7 +137,7 @@
 
   let seenW = 0, timer = 0;
   addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { if (hero.clientWidth !== seenW && !hero.classList.contains('clean')) { seenW = hero.clientWidth; lay(); } }, 180); });
-  const font = document.fonts ? Promise.race([document.fonts.load('300 80px "Playpen Sans Arabic"', WORD), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+  const font = document.fonts ? Promise.race([document.fonts.load('200 80px "Playpen Sans Arabic"', WORD), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
   Promise.all([font, document.fonts ? document.fonts.load('400 40px Rakkas', WORD) : 0]).catch(() => {}).then(() => {
     seenW = hero.clientWidth; lay(); hero.classList.add('ready');
     if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (.97 - .3 * t), H * (.24 + .05 * Math.sin(t * 3))], 850); }, 1500);
