@@ -1,6 +1,10 @@
 // كل اللي يغيّره صاحب المغسلة موجود هنا. الأسعار بالريال، وترتيبها: صغيرة، سيدان، جيب.
 // اللينك يقدر يحمل اسم المغسلة، عشان صاحبها يشوف الموقع باسمه: ?n=اسم_المغسلة
-const GIVEN = (new URLSearchParams(location.search).get('n') || '').replace(/[_-]+/g, ' ').trim().slice(0, 24);
+const LINK = new URLSearchParams(location.search);
+const LATIN = { almotanaqel: 'المتنقل', riyadh: 'الرياض', jeddah: 'جدة', madinah: 'المدينة', makkah: 'مكة', dammam: 'الدمام', abha: 'أبها' }; // لينك بحروف إنجليزي ما ينكسرش في الإيميل
+const asked = k => { const v = (LINK.get(k) || '').replace(/[_-]+/g, ' ').trim(); return LATIN[v.toLowerCase()] || v; };
+const GIVEN = asked('n').slice(0, 24);
+const OWN = (LINK.get('w') || '').replace(/\D/g, ''); // واتساب المغسلة نفسها، فالحجز التجريبي يوصلها هي
 // أحياء كل مدينة، ومدينة كل مغسلة وصلها اللينك. وينفع تتكتب في اللينك نفسه: &c=المدينة
 const CITIES = {
   'الرياض': ['النرجس', 'الياسمين', 'الملقا', 'العارض', 'الصحافة', 'العقيق', 'حطين', 'القيروان', 'النخيل', 'الغدير', 'الواحة', 'قرطبة', 'المونسية', 'اليرموك', 'غرناطة', 'إشبيلية', 'الروضة', 'النسيم', 'العليا', 'السليمانية', 'السويدي', 'ظهرة لبن'],
@@ -11,12 +15,12 @@ const CITIES = {
   'أبها وخميس مشيط': ['المنسك', 'الموظفين', 'شمسان', 'البديع', 'المروج', 'العرين', 'الربوة', 'الغروب', 'السد', 'المفتاحة', 'الواحة', 'الربيع', 'المصيف', 'النخيل', 'النور', 'المعارض']
 };
 const CITY_OF = [[/سراج/, 'المدينة'], [/نقاء|فوتون/, 'أبها وخميس مشيط'], [/ولمعة|مكة/, 'مكة'], [/جدة/, 'جدة'], [/الدمام|الخبر|الشرقية/, 'الدمام والخبر']];
-const ASKED = (new URLSearchParams(location.search).get('c') || '').replace(/[_-]+/g, ' ').trim();
+const ASKED = asked('c');
 const CITY = Object.keys(CITIES).find(c => ASKED && c.includes(ASKED)) || (CITY_OF.find(([name]) => name.test(GIVEN)) || [])[1] || 'الرياض';
 
 const SHOP = {
   name: GIVEN || 'اسم مغسلتك',
-  whatsapp: '966569300497',
+  whatsapp: /^9665\d{8}$/.test(OWN) ? OWN : '966569300497',
   opens: 8, closes: 24, every: 2, lead: 2, // ساعات بتوقيت الرياض
   districts: CITIES[CITY]
 };
