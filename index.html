@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نموذج موقع حجز لمغسلة متنقلة</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="نموذج موقع لمغاسل السيارات المتنقلة: يختار الزبون سيارته والخدمة والوقت، والحجز يوصل على واتساب.">
+<meta name="theme-color" content="#0B3340">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موقع حجز جاهز باسم مغسلتك">
+<meta property="og:description" content="الزبون يختار سيارته والخدمة والوقت، والحجز يوصلك على واتساب كامل.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1575844611398-2a68400b437c?w=1200&h=630&q=75&fm=jpg&fit=crop">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#book">تخطَّ إلى الحجز</a>
+
+<section class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1575844611398-2a68400b437c?w=1900&q=78&auto=format&fit=crop" alt="سيارة بيضا وسط البخار أثناء الغسيل" width="1900" height="1267" fetchpriority="high">
+  <header class="top">
+    <a class="brand" href="#">اسم مغسلتك</a>
+    <a class="top-link" href="https://wa.me/966569300497" target="_blank" rel="noopener">كلمنا على واتساب</a>
+  </header>
+  <div class="hero-copy">
+    <h1>نغسلها وهي<br>واقفة عند بيتك</h1>
+    <p>غسيل وتلميع بالبخار. حدد الوقت، ونجيك بكل العدة.</p>
+    <a class="btn" href="#book">احجز موعدك</a>
+  </div>
+</section>
+
+<main id="book" tabindex="-1">
+  <form id="form" class="book" novalidate>
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span>1</span> وش سيارتك؟</h2>
+      <div class="cars" id="cars" role="radiogroup" aria-labelledby="s1"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2"><span>2</span> وش تحتاج؟</h2>
+      <div id="services" role="radiogroup" aria-labelledby="s2"></div>
+      <h3>زد عليها</h3>
+      <div id="extras" class="extras"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3"><span>3</span> متى ووين؟</h2>
+      <div class="days" id="days" role="radiogroup" aria-label="اليوم"></div>
+      <div class="slots" id="slots" role="radiogroup" aria-label="الوقت"></div>
+      <p class="err" id="e-slot" role="alert"></p>
+      <div class="pair">
+        <label class="field"><span>الحي</span><input id="area" autocomplete="address-level3" aria-describedby="e-area"></label>
+        <label class="field"><span>اسمك</span><input id="name" autocomplete="name" aria-describedby="e-name"></label>
+      </div>
+      <p class="err" id="e-area" role="alert"></p><p class="err" id="e-name" role="alert"></p>
+      <button type="button" class="locate" id="locate">أرفق موقعي على الخريطة</button>
+      <p class="hint" id="loc" aria-live="polite">اختياري. يفتح للفني مباشرة في خرائط جوجل.</p>
+    </section>
+  </form>
+
+  <aside class="sum" aria-label="ملخص الحجز">
+    <img id="sumImg" alt="" width="640" height="400">
+    <div class="sum-in">
+      <p class="sum-name" id="sumName"></p>
+      <ul id="sumList"></ul>
+      <p class="sum-price"><s id="was"></s><strong id="now"></strong></p>
+      <button class="btn" type="submit" form="form">راجع الحجز</button>
+    </div>
+  </aside>
+</main>
+
+<section class="ask">
+  <h2>قبل ما تحجز</h2>
+  <div>
+    <details open><summary>أحتاج أوفر موية أو كهرباء؟</summary><p>لا. الفني يجي بخزان ومولد وجهاز البخار. نحتاج بس مكان حول السيارة يمشي فيه.</p></details>
+    <details><summary>سيارتي في موقف العمل، تقدرون تجون؟</summary><p>إذا الموقف يسمح بدخول سيارة الخدمة، نعم. اكتب اسم المبنى مع الحي.</p></details>
+    <details><summary>صار لي ظرف، كيف أغيّر الموعد؟</summary><p>أرسل لنا على واتساب قبل الموعد بساعتين ونحدد لك وقت ثاني.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p><b>هذا نموذج للعرض.</b> الاسم والأسعار والأجوبة أمثلة تتغير حسب مغسلتك. الصور من Unsplash.</p>
+  <p>تصميم مالك البيلي، <a href="https://wa.me/966569300497"><bdi dir="ltr">+966 56 930 0497</bdi></a></p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sh"><div>
+  <h2 id="sh">كذا يوصل الحجز للمغسلة</h2>
+  <pre id="msg"></pre>
+  <div class="acts"><a class="btn" id="send" target="_blank" rel="noopener">أرسل على واتساب</a><button type="button" class="ghost" id="back">أعدّل</button></div>
+</div></dialog>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
