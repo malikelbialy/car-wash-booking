@@ -185,7 +185,8 @@ dialog pre { margin: 20px 0 24px; padding: 18px 20px; border-radius: 4px 16px 16
   .hero-copy { inset-inline: auto; left: var(--gutter); width: min(44vw, 660px); }
   .hero-copy h1 { font-size: clamp(54px, 5.7vw, 104px); }
   .hero-copy p { font-size: clamp(18px, 1.5vw, 22px); }
-  .hint, .hero.clean .hint { top: auto; bottom: clamp(26px, 5.4vh, 60px); font-size: 19px; }
+  .hint { top: 49%; font-size: 20px; }
+  .hero.clean .hint { top: auto; bottom: clamp(26px, 5.4vh, 60px); }
   .free h2 { font-size: clamp(110px, 13.2vw, 224px); line-height: .98; }
   .free h2 span:nth-child(2) { margin-inline-start: 11vw; }
   .free h2 span:nth-child(3) { margin-inline-start: 22vw; }

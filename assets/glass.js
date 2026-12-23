@@ -77,9 +77,9 @@
   }
   const hand = (g, size) => { g.font = `200 ${size}px "Playpen Sans Arabic", "Almarai", sans-serif`; g.textAlign = 'center'; g.direction = 'rtl'; g.lineJoin = g.lineCap = 'round'; };
   function write() {
-    const narrow = W < 860, top = 104, room = document.querySelector('.hero-copy').offsetTop - cloth * .42 - top;
+    const narrow = W < 860, top = 112, room = document.querySelector('.hero-copy').offsetTop - cloth * .42 - top;
     ctx.save(); hand(ctx, 100); const m = ctx.measureText(WORD), tall = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100, wide = m.width / 100;
-    const size = Math.min(W * (narrow ? .9 : .62) / wide, room * .93 / (tall + wide * .06)), finger = size * .06;
+    const size = Math.min(W * (narrow ? .9 : .62) / wide, room * .9 / (tall + wide * .06)), finger = size * .06;
     ctx.translate(W * (narrow ? .5 : .48), top + room * .5); ctx.rotate(-.06);
     const put = layer => ctx.drawImage(layer, -W / 2, -size, W, size * 2);
     put(trace(size, g => {
