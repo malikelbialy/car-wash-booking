@@ -99,17 +99,20 @@ $('districts').addEventListener('click', e => { if (e.target.value) { book.area 
 
 /* ---------- the plate: 17 letters, each with its fixed Latin pair ---------- */
 const LETTERS = { ا: 'A', ب: 'B', ح: 'J', د: 'D', ر: 'R', س: 'S', ص: 'X', ط: 'T', ع: 'E', ق: 'G', ك: 'K', ل: 'L', م: 'Z', ن: 'N', ه: 'H', و: 'U', ى: 'V' };
+let plateDigits = '';
 const tidy = c => ({ أ: 'ا', إ: 'ا', آ: 'ا', ي: 'ى', ة: 'ه' }[c] || c);
+const latin = (el, text, sample) => { el.innerHTML = [...(text || sample)].map(c => `<span>${c}</span>`).join(''); el.classList.toggle('blank', !text); };
 $('pl').addEventListener('input', () => {
   const typed = [...$('pl').value].map(tidy).filter(c => /[\u0621-\u064A]/.test(c)), bad = typed.find(c => !LETTERS[c]), good = typed.filter(c => LETTERS[c]).slice(0, 3);
-  $('pl').value = good.join(' '); $('plEn').innerHTML = good.map(c => `<span>${LETTERS[c]}</span>`).join('');
+  $('pl').value = good.join(' '); latin($('plEn'), good.map(c => LETTERS[c]).join(''), 'ABJ');
   $('plNote').textContent = bad ? `حرف "${bad}" ما ينكتب على لوحات السعودية.` : '';
 });
 $('pn').addEventListener('input', () => {
   const digits = $('pn').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '').slice(0, 4);
-  $('pn').value = digits.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); $('pnEn').textContent = digits;
+  $('pn').value = digits.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); latin($('pnEn'), digits, '1234'); plateDigits = digits;
 });
-const plate = () => [$('pl').value, $('pnEn').textContent].filter(Boolean).join('  ');
+latin($('plEn'), '', 'ABJ'); latin($('pnEn'), '', '1234');
+const plate = () => [$('pl').value, plateDigits].filter(Boolean).join('  ');
 
 /* ---------- words you type ---------- */
 all('.fill').forEach(i => { const fit = () => { i.style.width = `${Math.max(i.value.length, i.placeholder.length * .8) * .52 + .6}em`; }; i.addEventListener('input', () => { fit(); clear(i.id === 'name' ? 'name' : 'area'); }); fit(); });

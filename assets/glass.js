@@ -117,6 +117,7 @@
     W = hero.clientWidth; H = hero.clientHeight; K = Math.min(devicePixelRatio || 1, 1.75);
     pane.width = W * K; pane.height = H * K; ctx.setTransform(K, 0, 0, K, 0, 0);
     cloth = clamp(W * .13, 86, 190); brush = makeBrush(cloth); grid = new Uint8Array(COLS * ROWS); wiped = 0; last = null;
+    hero.style.setProperty('--copy', document.querySelector('.hero-copy').offsetTop + 'px');
     settle(); write(); clearForCopy();
     hero.classList.remove('clean'); payoff.textContent = '';
     hint.textContent = mouse ? 'امسح الغبار بالماوس' : 'امسح الغبار بإصبعك';
@@ -154,6 +155,6 @@
   const font = document.fonts ? Promise.race([document.fonts.load('200 80px "Playpen Sans Arabic"', WORD), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
   Promise.all([font, document.fonts ? document.fonts.load('400 40px Rakkas', WORD) : 0]).catch(() => {}).then(() => {
     seenW = hero.clientWidth; lay(); hero.classList.add('ready');
-    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (.99 - (W < 860 ? .5 : .27) * t), H * ((W < 860 ? .5 : .66) + .03 * Math.sin(t * 3))], 850); }, 1500);
+    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (.99 - (W < 860 ? .5 : .27) * t), H * ((W < 860 ? .51 : .75) + .03 * Math.sin(t * 3))], 850); }, 1500);
   });
 })();
