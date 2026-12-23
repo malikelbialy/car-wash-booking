@@ -157,13 +157,13 @@ $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('shee
 
 /* ---------- page chrome ---------- */
 let inBook = false;
-function dock() { const on = book.touched && book.services.size > 0 && !inBook; $('dock').classList.toggle('up', on); $('dock').setAttribute('aria-hidden', !on); $('dock').querySelector('a').tabIndex = on ? 0 : -1; }
+function dock() { const on = book.touched && book.services.size > 0 && !inBook; $('dock').classList.toggle('up', on); $('dock').setAttribute('aria-hidden', !on); $('dock').querySelector('a').tabIndex = on ? 0 : -1; pin(); }
 new IntersectionObserver(es => { inBook = es[0].isIntersecting; dock(); }, { rootMargin: '0px 0px -25% 0px' }).observe($('book'));
 new IntersectionObserver(es => $('bar').classList.toggle('solid', !es[0].isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe($('top'));
 let y0 = scrollY; // the bar leaves while reading down and comes back on the way up
 addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) < 6) return; $('bar').classList.toggle('away', y > y0 && y > innerHeight * .8); y0 = y; }, { passive: true });
-// Each service slides over the one before it. A panel taller than the screen pins by its bottom edge, so nothing is cut off.
-const pin = () => all('.panel').forEach(p => { p.style.top = `${Math.min(0, innerHeight - p.offsetHeight)}px`; });
+// Each service slides over the one before it. A panel taller than the screen pins by its bottom edge, above the total bar when that is showing.
+function pin() { const room = innerHeight - ($('dock').classList.contains('up') ? $('dock').offsetHeight : 0); all('.panel').forEach(p => { p.style.top = `${Math.min(0, room - p.offsetHeight)}px`; }); }
 addEventListener('resize', pin); addEventListener('load', pin); pin();
 
 // Tabbing back can land inside a panel that the next one already covers: bring it up again.
