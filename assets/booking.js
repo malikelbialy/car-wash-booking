@@ -166,6 +166,12 @@ addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) < 6) 
 const pin = () => all('.panel').forEach(p => { p.style.top = `${Math.min(0, innerHeight - p.offsetHeight)}px`; });
 addEventListener('resize', pin); addEventListener('load', pin); pin();
 
+// Tabbing back can land inside a panel that the next one already covers: bring it up again.
+document.addEventListener('focusin', e => {
+  const p = e.target.closest('.panel'), over = p && all('.panel')[all('.panel').indexOf(p) + 1];
+  if (over && e.target.matches(':focus-visible') && over.getBoundingClientRect().top < e.target.getBoundingClientRect().bottom) scrollTo(0, scrollY + p.previousElementSibling.getBoundingClientRect().top + Math.max(0, p.offsetHeight - innerHeight));
+});
+
 if (!times(0).length) book.day = 1;
 book.time = times(book.day)[0];
 draw();
